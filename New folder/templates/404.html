@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Not Found - Deployment Lab{% endblock %}
+
+{% block content %}
+<div style="text-align: center; padding: 3rem;">
+    <h1 style="font-size: 4rem; color: #f44336;">404</h1>
+    <h2 style="color: #666; margin-bottom: 1rem;">Page Not Found</h2>
+    
+    <p style="color: #999; margin-bottom: 2rem;">
+        The page you requested could not be found on this server.
+    </p>
+    
+    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="/" style="display: inline-block; padding: 0.75rem 1.5rem; background: #667eea; color: white; text-decoration: none; border-radius: 4px; transition: background 0.3s;">
+            ← Go to Home
+        </a>
+        <a href="/tasks" style="display: inline-block; padding: 0.75rem 1.5rem; background: #764ba2; color: white; text-decoration: none; border-radius: 4px; transition: background 0.3s;">
+            View Tasks →
+        </a>
+    </div>
+    
+    <h3 style="margin-top: 3rem; color: #999;">Common Routes</h3>
+    <ul style="list-style: none; color: #666; line-height: 2;">
+        <li><a href="/" style="color: #667eea;">/ Home</a></li>
+        <li><a href="/about" style="color: #667eea;">/about About</a></li>
+        <li><a href="/tasks" style="color: #667eea;">/tasks Task Management</a></li>
+        <li><a href="/status" style="color: #667eea;">/status Application Status</a></li>
+    </ul>
+    
+    <div style="margin-top: 2rem; background: #fff3cd; padding: 1rem; border-radius: 4px; text-align: left; max-width: 500px; margin-left: auto; margin-right: auto;">
+        <strong style="color: #856404;">Debugging Note:</strong>
+        <p style="color: #856404; margin-top: 0.5rem;">
+            If you're seeing this after deployment, check that all your routes are configured correctly. 
+            Verify the URL in your browser and check the server logs for more details.
+        </p>
+    </div>
+</div>
+{% endblock %}

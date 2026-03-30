@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}About - Deployment Lab{% endblock %}
+
+{% block content %}
+<h1>About This Application</h1>
+
+<h2>Project Overview</h2>
+<p>
+    This Flask application is created as part of Week 06's Deployment Lab. 
+    It serves as a practical example of a web application ready for production deployment.
+</p>
+
+<h2>Key Features</h2>
+<ul style="margin-left: 2rem; color: #666; line-height: 1.8;">
+    <li><strong>Home Page</strong> - Welcome and overview</li>
+    <li><strong>Task Management</strong> - Simple task tracking system</li>
+    <li><strong>Status API</strong> - Real-time application status</li>
+    <li><strong>Health Checks</strong> - Deployment verification</li>
+    <li><strong>Error Handling</strong> - Custom error pages</li>
+</ul>
+
+<h2>Technology Stack</h2>
+<ul style="margin-left: 2rem; color: #666; line-height: 1.8;">
+    <li><strong>Backend:</strong> Flask (Python web framework)</li>
+    <li><strong>Frontend:</strong> HTML5 + CSS3</li>
+    <li><strong>Hosting:</strong> PythonAnywhere</li>
+    <li><strong>Version Control:</strong> Git</li>
+</ul>
+
+<h2>Learning Outcomes</h2>
+<p>By deploying this application, you will learn:</p>
+<ul style="margin-left: 2rem; color: #666; line-height: 1.8;">
+    <li>How to prepare code for production</li>
+    <li>Cloud deployment best practices</li>
+    <li>Production debugging techniques</li>
+    <li>Continuous deployment workflows</li>
+</ul>
+
+<h2>Application Routes</h2>
+<table style="width: 100%; margin-top: 1rem; border-collapse: collapse;">
+    <thead>
+        <tr style="background-color: #f5f5f5;">
+            <th style="padding: 0.75rem; text-align: left; border-bottom: 2px solid #667eea;">Route</th>
+            <th style="padding: 0.75rem; text-align: left; border-bottom: 2px solid #667eea;">Method</th>
+            <th style="padding: 0.75rem; text-align: left; border-bottom: 2px solid #667eea;">Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr style="border-bottom: 1px solid #eee;">
+            <td style="padding: 0.75rem;"><code>/</code></td>
+            <td style="padding: 0.75rem;">GET</td>
+            <td style="padding: 0.75rem;">Home page</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #eee;">
+            <td style="padding: 0.75rem;"><code>/about</code></td>
+            <td style="padding: 0.75rem;">GET</td>
+            <td style="padding: 0.75rem;">This page</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #eee;">
+            <td style="padding: 0.75rem;"><code>/tasks</code></td>
+            <td style="padding: 0.75rem;">GET</td>
+            <td style="padding: 0.75rem;">View all tasks</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #eee;">
+            <td style="padding: 0.75rem;"><code>/tasks/add</code></td>
+            <td style="padding: 0.75rem;">POST</td>
+            <td style="padding: 0.75rem;">Add a new task (JSON)</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #eee;">
+            <td style="padding: 0.75rem;"><code>/status</code></td>
+            <td style="padding: 0.75rem;">GET</td>
+            <td style="padding: 0.75rem;">Application status (JSON)</td>
+        </tr>
+        <tr>
+            <td style="padding: 0.75rem;"><code>/api/health</code></td>
+            <td style="padding: 0.75rem;">GET</td>
+            <td style="padding: 0.75rem;">Health check endpoint</td>
+        </tr>
+    </tbody>
+</table>
+
+{% endblock %}

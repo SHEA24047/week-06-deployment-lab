@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Server Error - Deployment Lab{% endblock %}
+
+{% block content %}
+<div style="text-align: center; padding: 3rem;">
+    <h1 style="font-size: 4rem; color: #f44336;">500</h1>
+    <h2 style="color: #666; margin-bottom: 1rem;">Internal Server Error</h2>
+    
+    <p style="color: #999; margin-bottom: 2rem;">
+        Something went wrong on the server. Our team has been notified.
+    </p>
+    
+    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="/" style="display: inline-block; padding: 0.75rem 1.5rem; background: #667eea; color: white; text-decoration: none; border-radius: 4px; transition: background 0.3s;">
+            ← Go to Home
+        </a>
+        <a href="/status" style="display: inline-block; padding: 0.75rem 1.5rem; background: #764ba2; color: white; text-decoration: none; border-radius: 4px; transition: background 0.3s;">
+            Check Status →
+        </a>
+    </div>
+    
+    <div style="margin-top: 2rem; background: #ffebee; padding: 1rem; border-radius: 4px; text-align: left; max-width: 500px; margin-left: auto; margin-right: auto;">
+        <strong style="color: #c62828;">Troubleshooting Steps:</strong>
+        <ol style="color: #c62828; margin-top: 0.5rem; margin-left: 1rem;">
+            <li>Try refreshing the page</li>
+            <li>Clear your browser cache</li>
+            <li>Check the application logs</li>
+            <li>Verify all dependencies are installed</li>
+            <li>Restart the web application</li>
+        </ol>
+    </div>
+    
+    {% if error %}
+    <div style="margin-top: 2rem; background: #f5f5f5; padding: 1rem; border-radius: 4px; text-align: left; max-width: 600px; margin-left: auto; margin-right: auto; font-family: monospace; font-size: 0.9rem; color: #666; overflow-x: auto;">
+        <strong>Error Details:</strong>
+        <pre style="white-space: pre-wrap; word-wrap: break-word;">{{ error }}</pre>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

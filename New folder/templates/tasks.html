@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+
+{% block title %}Tasks - Deployment Lab{% endblock %}
+
+{% block extra_css %}
+<style>
+    .task-list {
+        list-style: none;
+        margin: 1rem 0;
+    }
+    
+    .task-item {
+        padding: 1rem;
+        margin: 0.5rem 0;
+        background: #f5f5f5;
+        border-left: 4px solid #667eea;
+        border-radius: 4px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .task-item.completed {
+        background: #f0f8ff;
+        border-left-color: #4caf50;
+        opacity: 0.7;
+    }
+    
+    .task-title {
+        color: #333;
+        font-weight: 500;
+    }
+    
+    .task-title.completed {
+        text-decoration: line-through;
+    }
+    
+    .task-badge {
+        background: #667eea;
+        color: white;
+        padding: 0.25rem 0.75rem;
+        border-radius: 12px;
+        font-size: 0.8rem;
+    }
+    
+    .task-badge.completed {
+        background: #4caf50;
+    }
+    
+    .add-task-form {
+        background: #f9f9f9;
+        padding: 1.5rem;
+        border-radius: 4px;
+        margin: 2rem 0;
+    }
+    
+    .form-group {
+        margin-bottom: 1rem;
+    }
+    
+    label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: #333;
+        font-weight: 500;
+    }
+    
+    input[type="text"] {
+        width: 100%;
+        padding: 0.75rem;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 1rem;
+        box-sizing: border-box;
+    }
+    
+    input[type="text"]:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+    
+    button {
+        background: #667eea;
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 1rem;
+        transition: background-color 0.3s;
+    }
+    
+    button:hover {
+        background: #764ba2;
+    }
+    
+    button:active {
+        transform: scale(0.98);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<h1>Task Management</h1>
+
+<p>Track your deployment tasks and progress.</p>
+
+<div class="add-task-form">
+    <h2>Add New Task</h2>
+    <form id="taskForm">
+        <div class="form-group">
+            <label for="taskTitle">Task Title</label>
+            <input type="text" id="taskTitle" name="title" placeholder="Enter a new task..." required>
+        </div>
+        <button type="submit">Add Task</button>
+    </form>
+</div>
+
+<h2>Current Tasks ({{ tasks|length }})</h2>
+
+{% if tasks %}
+<ul class="task-list">
+    {% for task in tasks %}
+    <li class="task-item {% if task.completed %}completed{% endif %}" id="task-{{ task.id }}">
+        <span class="task-title {% if task.completed %}completed{% endif %}">{{ task.title }}</span>
+        <span class="task-badge {% if task.completed %}completed{% endif %}">
+            {% if task.completed %}✓ Completed{% else %}○ Pending{% endif %}
+        </span>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p style="color: #999; font-style: italic;">No tasks yet. Add one above to get started!</p>
+{% endif %}
+
+<h2>Deployment Task Ideas</h2>
+<ul style="margin-left: 2rem; color: #666; line-height: 1.8;">
+    <li>Set up PythonAnywhere account</li>
+    <li>Clone repository to hosting</li>
+    <li>Install Python dependencies</li>
+    <li>Configure WSGI file</li>
+    <li>Test live application</li>
+    <li>Add new route and redeploy</li>
+    <li>Fix debugging issues</li>
+    <li>Document deployment process</li>
+</ul>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.getElementById('taskForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const titleInput = document.getElementById('taskTitle');
+    const title = titleInput.value.trim();
+    
+    if (!title) return;
+    
+    try {
+        const response = await fetch('/tasks/add', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ title: title })
+        });
+        
+        if (response.ok) {
+            titleInput.value = '';
+            location.reload();
+        } else {
+            alert('Failed to add task. Please try again.');
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert('An error occurred. Please check the console.');
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Deployment Lab{% endblock %}
+
+{% block content %}
+<h1>Welcome to the Deployment Lab</h1>
+
+<p>This application demonstrates a complete deployment workflow for Flask applications.</p>
+
+<div style="background: #f0f4ff; padding: 1.5rem; border-left: 4px solid #667eea; border-radius: 4px; margin: 2rem 0;">
+    <h2 style="margin-top: 0;">Lab Objectives</h2>
+    <ul style="margin-left: 2rem; color: #666; line-height: 1.8;">
+        <li>Deploy a Flask application to a live environment</li>
+        <li>Test application functionality in production</li>
+        <li>Debug and iterate on deployment</li>
+        <li>Build team deployment capabilities</li>
+        <li>Document the deployment process</li>
+    </ul>
+</div>
+
+<h2>Application Status</h2>
+<p>
+    <span class="status-badge">✓ Online</span>
+</p>
+
+<h2>Quick Links</h2>
+<ul style="margin-left: 2rem; color: #666;">
+    <li><a href="/tasks" style="color: #667eea;">View Tasks</a> - Manage application tasks</li>
+    <li><a href="/about" style="color: #667eea;">About</a> - Learn more about this application</li>
+    <li><a href="/status" style="color: #667eea;">Status API</a> - Check application status</li>
+    <li><a href="/api/health" style="color: #667eea;">Health Check</a> - Deployment verification</li>
+</ul>
+
+<h2>What You'll Learn</h2>
+<p>This lab teaches you how to:</p>
+<ul style="margin-left: 2rem; color: #666; line-height: 1.8;">
+    <li>Prepare an application for deployment</li>
+    <li>Deploy to PythonAnywhere hosting</li>
+    <li>Monitor application logs</li>
+    <li>Iterate through deployment cycles</li>
+    <li>Debug production issues</li>
+</ul>
+
+{% endblock %}
